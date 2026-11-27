@@ -12,7 +12,9 @@ GitHub Actions can install Terraform using hashicorp/setup-terraform
 
 	
 
-The main goal of this project is to help DevOps teams safely review Terraform infrastructure changes before applying them to AWS. Whenever a developer creates a pull request, the GitHub Actions pipeline runs Terraform validation, Terraform plan, code quality checks, security scanning, cost estimation, and AI-based review. The AI reviews the Terraform plan and tool outputs, then generates a simple risk report with security findings, cost impact, best-practice issues, and recommendations.
+The main goal of this project is to help DevOps teams safely review Terraform infrastructure changes before applying them to AWS. 
+Whenever a developer creates a pull request, the GitHub Actions pipeline runs Terraform validation, Terraform plan, code quality checks, security scanning, cost estimation, and AI-based review. 
+The AI reviews the Terraform plan and tool outputs, then generates a simple risk report with security findings, cost impact, best-practice issues, and recommendations.
 
 The final report is posted as a GitHub pull request comment and also sent to Slack for team visibility. Production deployment is protected using manual approval through GitHub Environments. The project also supports drift detection to identify manual AWS changes made outside Terraform.
 
@@ -283,7 +285,7 @@ GitHub Repository Secrets
 ------------------------
 GitHub Repo --> Settings --> Secrets and variables --> Actions --> Secrets --> New repository secret
 
-SLACK_WEBHOOK_URL = https://hooks.slack.com/services/{KEY}
+SLACK_WEBHOOK_URL = https://hooks.slack.com/services/{key}
 
 
 Final GitHub Actions Workflow
@@ -527,7 +529,7 @@ terraform plan -var-file="terraform.tfvars" -out=tfplan
 terraform show -no-color tfplan > tfplan.txt
 python3 ai/ai_review.py > ai-report.txt
 cat ai-report.txt
-export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/{KEY}"
+export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/{key}"
 python3 ai/slack_send.py
 
 
@@ -537,11 +539,12 @@ Create a PAT in GitHub
 {GITHUB TOKEN}
 
 
+
 Go to before tab where we are working on terraform
 
 git init
 
-git remote add origin https://github.com/devkunaljadhav/tera-with-AI-730.git
+git remote add origin https://github.com/devkunaljadhav/tera-with-AI.git
 
 git add .
 
@@ -692,7 +695,7 @@ project_name = "terraform-ai-prod"
 environment  = "prod"
 
 # Replace with your real public IP.
-my_ip = "32.56.78.90/32"
+my_ip = "43.205.239.171/32"
 
 
 Update Terraform variable files
@@ -766,8 +769,7 @@ Unused variables
 Deprecated resources
 Security and compliance issues (with plugins)
 
-vi .tflint.hcl
-
+vi .tf
 plugin "aws" {
   enabled = true
   version = "0.35.0"
@@ -777,6 +779,7 @@ plugin "aws" {
 Upgrade AI review script
 -----------------------
 
+mkdir ai
 vi ai/ai_review.py
 
 from openai import OpenAI
@@ -1105,7 +1108,7 @@ GitHub repo --> Settings --> Environments --> New environment --> production [En
 
 Create production apply workflow
 -------------------------------
-
+mkdir .github/workflows/
 vi .github/workflows/terraform-prod-apply.yml
 
 name: Terraform Production Apply
@@ -1184,8 +1187,6 @@ Now as new Pipeline is running disable the old pipeline or remove it
 first pipeline was just to review now we have added many features for new pipeline, so old pipeline can be removed
 
 Go to main branch -> GitHub actions --> Click on Terraform AI review --> right side ... dots --> disable workflow
-
-
 
 
 See the PR Now, and see the comments and Open Workflow and see running
@@ -1421,7 +1422,7 @@ Terraform plan -detailed-exitcode gives more detailed results, commonly used in 
 
 cd
 
-cd terraform-ai-reviewer/
+	cd terraform-ai-reviewer/
 
 Note: change the time below based on UTC
 
