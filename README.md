@@ -1,36 +1,48 @@
-# Terraform AI AIOps Reviewer
+# AI-Powered Terraform Reviewer
 
-**An AI-assisted DevSecOps and FinOps platform for reviewing, approving, applying, and monitoring Terraform infrastructure changes on AWS.**
+<div align="center">
 
-<p>
-  <img alt="Terraform" src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white">
-  <img alt="AWS" src="https://img.shields.io/badge/AWS-232F3E?logo=amazonaws&logoColor=white">
-  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=github-actions&logoColor=white">
-  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-000000?logo=ollama&logoColor=white">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
-  <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
-</p>
+**A production-inspired AIOps pipeline for safer Terraform deployments on AWS**
+
+[![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)](https://www.terraform.io/)
+[![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=FF9900)](https://aws.amazon.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/features/actions)
+[![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
+<br />
+
+`Terraform` · `AWS` · `GitHub Actions` · `Ollama` · `DevSecOps` · `FinOps` · `AIOps`
+
+</div>
 
 ---
 
-## Overview
+## About the Project
 
-The **AI-Powered Terraform Reviewer** adds an intelligent review layer to a Terraform CI/CD pipeline. When infrastructure is changed, the system combines:
+**AI-Powered Terraform Reviewer** demonstrates an end-to-end infrastructure review pipeline that helps teams make Terraform changes with greater confidence.
 
-- Terraform formatting and validation
-- AWS infrastructure planning
-- TFLint code-quality checks
-- Checkov security and compliance checks
-- Optional Infracost cost estimation
-- Local Ollama-based AI analysis
-- GitHub pull request comments
-- Slack notifications
-- GitHub Environment approval for production
-- Scheduled Terraform drift detection
+It combines infrastructure-as-code, CI/CD automation, local AI analysis, security scanning, cost estimation, team notifications, protected deployments, and drift detection in one practical learning project.
 
-The AI does not replace policy or infrastructure tools. It converts technical results into clear findings and human-readable recommendations while automation remains the final control mechanism.
+> Terraform remains the source of truth. Automation performs the checks. AI explains the evidence. Humans approve production changes.
 
-> **Terraform remains the source of truth. GitHub Actions provides automation. Security tools enforce checks. Humans approve production changes.**
+---
+
+## Key Features
+
+| Capability | What it delivers |
+|---|---|
+| **AI-assisted review** | Uses a local Ollama model to summarize Terraform plans and identify risks |
+| **Shift-left security** | Runs TFLint and Checkov before infrastructure is applied |
+| **FinOps visibility** | Uses Infracost to estimate cost impact when configured |
+| **Pull request automation** | Posts formatted review findings directly on pull requests |
+| **Slack reporting** | Sends review and drift notifications to the DevOps team |
+| **Remote state** | Stores environment-specific state securely in Amazon S3 |
+| **Protected apply** | Requires GitHub Environment approval before production changes |
+| **Drift detection** | Checks for manual AWS changes outside Terraform |
+| **Controlled destroy** | Separates infrastructure destruction behind explicit workflow approval |
+| **Private AI execution** | Runs the LLM locally on a self-hosted EC2 runner |
 
 ---
 
@@ -38,102 +50,55 @@ The AI does not replace policy or infrastructure tools. It converts technical re
 
 ```mermaid
 flowchart LR
-    Developer["Developer / Student"] --> PR["Pull Request"]
-    PR --> GHA["GitHub Actions"]
+    DEV[Developer] -->|Terraform change| PR[Pull Request]
+    PR --> GHA[GitHub Actions]
+    GHA --> RUNNER[Self-hosted EC2 Runner]
 
-    GHA --> Runner["Self-Hosted GitHub Runner<br/>Amazon EC2"]
-    Runner --> TF["Terraform"]
-    TF --> AWS["AWS Infrastructure"]
-    TF --> State["S3 Remote State"]
+    RUNNER --> TF[Terraform]
+    RUNNER --> TL[TFLint]
+    RUNNER --> CK[Checkov]
+    RUNNER --> IC[Infracost]
 
-    GHA --> TFLint["TFLint"]
-    GHA --> Checkov["Checkov"]
-    GHA --> Infracost["Infracost"]
-    GHA --> Ollama["Ollama + llama3.2"]
+    TF --> S3[(S3 Remote State)]
+    TF --> AWS[(AWS Infrastructure)]
 
-    TFLint --> Review["AI Infrastructure Review"]
-    Checkov --> Review
-    Infracost --> Review
-    TF --> Review
+    TF --> AI[Ollama + llama3.2]
+    TL --> AI
+    CK --> AI
+    IC --> AI
 
-    Review --> PRComment["Pull Request Comment"]
-    Review --> Slack["Slack Notification"]
-    GHA --> Approval["Production Environment Approval"]
-    Approval --> Apply["Terraform Apply"]
-    Apply --> AWS
+    AI --> PRC[Pull Request Comment]
+    AI --> SL[Slack Notification]
+    GHA --> ENV[GitHub Environment Approval]
+    ENV -->|Approved| APPLY[Terraform Apply]
+    APPLY --> AWS
 
-    Schedule["Scheduled Workflow"] --> Drift["Terraform Drift Plan"]
-    Drift --> Slack
+    SCHED[Scheduled Workflow] --> DRIFT[Terraform Drift Plan]
+    DRIFT --> SL
 ```
 
-![Project Architecture](architecture.png)
-
----
-
-## Key Features
-
-- **AI-assisted Terraform review** using a local Ollama model
-- **Shift-left security** with Checkov and TFLint
-- **FinOps visibility** through optional Infracost reporting
-- **Pull request automation** with formatted AI review comments
-- **Team notifications** through Slack
-- **Environment separation** for development and production
-- **Remote Terraform state** in Amazon S3
-- **Protected production deployments** with required approvals
-- **Scheduled drift detection** for manual AWS changes
-- **Controlled infrastructure destruction** through a separate approved workflow
-- **Self-hosted execution** for local LLM and AWS runner access
+<p align="center">
+  <img src="architecture.png" alt="AI-Powered Terraform Reviewer architecture" width="850">
+</p>
 
 ---
 
 ## Technology Stack
 
-| Category | Technology | Purpose |
+| Layer | Technology | Responsibility |
 |---|---|---|
-| Infrastructure | Terraform | Provision and manage AWS resources |
-| Cloud | Amazon Web Services | Infrastructure runtime and remote state storage |
-| CI/CD | GitHub Actions | Automate validation, review, approval, and deployment |
-| Runner | EC2 Self-Hosted Runner | Run Ollama and private CI/CD workloads |
-| AI | Ollama | Serve an open-source LLM locally |
-| Model | llama3.2:3b | Analyze plans and generate review reports |
-| Code quality | TFLint | Detect Terraform and AWS provider issues |
-| Security | Checkov | Detect misconfigurations and compliance violations |
-| Cost | Infracost | Estimate infrastructure cost impact |
-| Automation | Python | Call Ollama, collect reports, and send notifications |
-| Notifications | Slack Incoming Webhooks | Send review and drift alerts |
-| State | Amazon S3 | Store environment-specific Terraform state |
-
----
-
-## Repository Structure
-
-```text
-terraform-ai-reviewer/
-├── .github/
-│   └── workflows/
-│       ├── terraform-pr-review.yml
-│       ├── terraform-prod-apply.yml
-│       ├── terraform-drift-detection.yml
-│       └── terraform-destroy.yml
-├── ai/
-│   ├── ai_review.py
-│   └── slack_send.py
-├── envs/
-│   ├── dev.tfvars
-│   └── prod.tfvars
-├── backend.tf
-├── backend-dev.hcl
-├── backend-prod.hcl
-├── provider.tf
-├── variables.tf
-├── main.tf
-├── outputs.tf
-├── .tflint.hcl
-├── .checkov.yml
-└── .gitignore
-```
-
-> The checked-in project currently contains comprehensive setup and implementation documentation. Terraform and workflow files described in the structure should be created according to the step-by-step guide in [`Terraform with AI Project.txt`](Terraform%20with%20AI%20Project.txt).
+| Infrastructure as Code | Terraform | Provisions and updates AWS resources |
+| Cloud Platform | Amazon Web Services | Runs infrastructure and stores remote state |
+| CI/CD | GitHub Actions | Automates validation, review, apply, and drift checks |
+| Compute | Amazon EC2 | Hosts the self-hosted runner and Ollama |
+| AI Engine | Ollama | Serves an open-source local language model |
+| Model | `llama3.2:3b` | Converts technical findings into readable recommendations |
+| Automation | Python | Processes reports and sends Slack notifications |
+| Code Quality | TFLint | Detects Terraform and AWS provider issues |
+| Security | Checkov | Identifies misconfigurations and policy violations |
+| Cost Analysis | Infracost | Estimates infrastructure cost impact |
+| State Storage | Amazon S3 | Stores environment-specific Terraform state |
+| Notifications | Slack Webhooks | Sends operational reports and alerts |
 
 ---
 
@@ -141,94 +106,143 @@ terraform-ai-reviewer/
 
 ### 1. Pull Request Review
 
-The pull request workflow:
+The pull request workflow validates changes before they reach AWS:
 
-1. Initializes the environment-specific S3 backend
-2. Checks Terraform formatting
-3. Validates the Terraform configuration
-4. Runs TFLint
-5. Runs Checkov
-6. Generates a Terraform plan
-7. Generates an optional Infracost report
-8. Sends all evidence to Ollama
-9. Posts the AI summary on the pull request
-10. Sends the same report to Slack
-
-TFLint or Checkov findings are configured to fail the pipeline when issues are detected.
+1. Initializes the selected Terraform backend
+2. Runs Terraform format and validation checks
+3. Executes TFLint
+4. Executes Checkov
+5. Generates a Terraform plan
+6. Generates an optional Infracost report
+7. Sends collected evidence to the local Ollama model
+8. Posts the AI-generated review on the pull request
+9. Sends a Slack notification
 
 ### 2. Production Apply
 
-The production workflow is manually triggered and requires approval through a GitHub `production` environment.
+The production apply workflow is triggered manually and protected with a GitHub `production` environment:
 
-It initializes the production backend, creates a saved plan, displays the plan, waits for human approval, and applies the approved plan.
+```text
+Generate plan --> Human approval --> Terraform apply
+```
+
+The saved Terraform plan is reviewed before approval, preventing unreviewed changes from being applied to production.
 
 ### 3. Drift Detection
 
-The drift workflow runs on a schedule or manually. It uses:
+A scheduled or manual workflow runs:
 
 ```bash
 terraform plan -detailed-exitcode
 ```
 
-- Exit code `0`: no drift
-- Exit code `1`: planning error
-- Exit code `2`: drift detected
-
-A Slack alert is sent only when Terraform detects drift.
+| Exit Code | Meaning |
+|---:|---|
+| `0` | No drift detected |
+| `1` | Terraform or backend error |
+| `2` | Infrastructure drift detected |
 
 ### 4. Infrastructure Destroy
 
-The destroy workflow requires explicit workflow input and environment approval. It creates a destroy plan and applies it only after the selected environment's protection rules are satisfied.
+The destroy workflow requires explicit user input and environment approval. It creates a destroy plan first and applies it only after approval.
 
 ---
 
-## Infrastructure Created
+## Infrastructure Coverage
 
-The Terraform configuration provisions an AWS network foundation:
+The Terraform implementation covered by this guide can provision an AWS network foundation, including:
 
-- VPC
-- Public or application subnet
+- AWS VPC
+- Public subnet
 - Internet gateway
 - Route table and route-table association
-- Default security group
-- Web/application security group
 - Network interface
-- Terraform outputs for VPC, subnet, security group, and network interface IDs
+- Default and application security groups
+- Environment and project resource tags
+- Terraform outputs for created resource IDs
 
-The development and production environments use separate variable files and separate S3 state keys.
+Development and production configurations use separate variable files and separate S3 state keys.
+
+---
+
+## Repository Contents
+
+```text
+ai-powered-terraform-reviewer/
+├── README.md
+├── LICENSE
+├── architecture.png
+├── Terraform with AI Project.txt
+├── Terraform with AI Project -[FULL].txt
+└── Screenshoots/
+    ├── ec2-instance.png
+    ├── file-stracture.png
+    ├── github-actions-runner.png
+    ├── ollama-model.png
+    ├── s3-bucket.png
+    └── slack-message.png
+```
+
+The two text guides contain the complete EC2 setup, Terraform configuration, Python automation, GitHub Actions workflows, testing instructions, and cleanup steps.
 
 ---
 
 ## Prerequisites
 
+### Required
+
+- AWS account
 - Amazon EC2 instance running Amazon Linux 2023
-- Minimum **16 GB RAM** for the Ollama model
-- Approximately **50 GB storage**
-- Administrative IAM access for initial setup or a least-privilege AWS role
+- **16 GB RAM or more** for `llama3.2:3b`
+- **50 GB storage or more**
 - GitHub repository with Actions enabled
-- Python 3 and pip
+- Git, Python 3, pip, and AWS CLI v2
 - Terraform 1.5 or later
 - Ollama
+- Private, versioned Amazon S3 bucket
 - Slack Incoming Webhook
-- Optional Infracost API key
+
+### Recommended
+
+- EC2 IAM role for AWS authentication
+- Restricted SSH access to a trusted public IP
+- Infracost account and API key
+- Required reviewers on the GitHub `production` environment
 
 ---
 
 ## Quick Start
 
-### 1. Configure AWS and the Runner
+### 1. Prepare the EC2 Runner
 
-Launch an Amazon Linux EC2 instance, attach an appropriate IAM role, and install Git, Python, Terraform, Ollama, and the GitHub Actions self-hosted runner.
+Launch an Amazon Linux 2023 EC2 instance with 16 GB RAM or more, attach an appropriate IAM role, and install dependencies:
 
 ```bash
 sudo dnf update -y
 sudo dnf install -y git unzip python3 python3-pip
 ```
 
-### 2. Install Ollama
+Register the instance as a GitHub Actions self-hosted runner from:
+
+```text
+Repository > Settings > Actions > Runners > New self-hosted runner
+```
+
+### 2. Install Terraform
+
+```bash
+sudo yum-config-manager --add-repo \
+  https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+
+sudo dnf install terraform -y
+terraform version
+```
+
+### 3. Install Ollama
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
+
 sudo systemctl enable ollama
 sudo systemctl start ollama
 
@@ -236,11 +250,15 @@ ollama pull llama3.2:3b
 ollama run llama3.2:3b
 ```
 
-### 3. Configure an S3 Backend
+Ollama runs locally by default at:
 
-Create a private, versioned S3 bucket for Terraform state. State locking can use Terraform's native S3 lock-file behavior.
+```text
+http://localhost:11434
+```
 
-Example backend configuration:
+### 4. Configure Terraform State
+
+Create a private and versioned S3 bucket. Example backend configuration:
 
 ```hcl
 bucket       = "your-terraform-state-bucket"
@@ -250,7 +268,9 @@ encrypt      = true
 use_lockfile = true
 ```
 
-### 4. Configure GitHub
+Use separate state keys for development and production.
+
+### 5. Configure GitHub
 
 Add repository variables:
 
@@ -265,124 +285,108 @@ Add repository secrets:
 
 | Secret | Purpose |
 |---|---|
-| `SLACK_WEBHOOK_URL` | Send infrastructure reports to Slack |
-| `INFRACOST_API_KEY` | Enable optional cost estimation |
+| `SLACK_WEBHOOK_URL` | Sends review and drift notifications |
+| `INFRACOST_API_KEY` | Enables optional cost estimation |
 
-### 5. Initialize and Test Locally
+Create a GitHub Environment named `production` and add at least one required reviewer.
 
-```bash
-terraform init -backend-config=backend-prod.hcl
-terraform fmt -check -recursive
-terraform validate
-terraform plan -var-file=envs/prod.tfvars -out=tfplan
-terraform show -no-color tfplan > tfplan.txt
+### 6. Run the Full Workflow
 
-python3 ai/ai_review.py > ai-report.txt
-cat ai-report.txt
-```
-
-Test Slack separately:
-
-```bash
-export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/your/webhook/path"
-python3 ai/slack_send.py
-```
+1. Create or update Terraform configuration.
+2. Open a pull request.
+3. Review Terraform, TFLint, Checkov, and Infracost output.
+4. Review the AI comment and Slack message.
+5. Merge the approved pull request.
+6. Run the production apply workflow.
+7. Approve it through the `production` GitHub Environment.
+8. Verify resources in AWS.
+9. Run drift detection after making a manual AWS change.
 
 ---
 
-## Security and Production Guidelines
+## Security Notes
 
-- Do not commit AWS credentials or Slack webhook URLs.
-- Prefer an EC2 IAM role over static AWS access keys.
-- Restrict SSH and HTTP access to known public IP addresses.
-- Do not use `0.0.0.0/0` for administrative access outside a controlled demo.
-- Store state in a private, versioned S3 bucket.
-- Enable state encryption and access logging for real environments.
-- Require at least one reviewer for the production GitHub Environment.
-- Keep `terraform apply` separate from pull request validation.
-- Review TFLint, Checkov, Infracost, and AI findings before approval.
+- Never commit AWS credentials, Slack webhook URLs, Terraform state, or generated plan files.
+- Prefer a scoped EC2 IAM role over long-lived AWS access keys.
+- Restrict SSH and administrative access to a trusted IP address.
+- Do not use `0.0.0.0/0` for SSH in a real environment.
+- Enable S3 encryption, versioning, access logging, and least-privilege access for state.
+- Keep pull request validation separate from production apply.
+- Treat AI output as decision support, not an approval mechanism.
+- Require human review and environment protection for infrastructure changes.
 - Use the destroy workflow only with explicit authorization.
+
+---
+
+## Implementation and Testing Guide
+
+For complete commands and implementation details, use:
+
+- [Terraform with AI Project.txt](<Terraform%20with%20AI%20Project.txt>)
+- [Terraform with AI Project - FULL.txt](<Terraform%20with%20AI%20Project%20-%5BFULL%5D.txt>)
 
 ---
 
 ## Screenshots
 
-### EC2 Runner
+<p align="center">
+  <img src="Screenshoots/ec2-instance.png" alt="EC2 runner setup" width="800">
+</p>
 
-![EC2 instance](Screenshoots/ec2-instance.png)
+<p align="center">
+  <img src="Screenshoots/ollama-model.png" alt="Ollama model setup" width="800">
+</p>
 
-### Ollama
+<p align="center">
+  <img src="Screenshoots/github-actions-runner.png" alt="GitHub Actions self-hosted runner" width="800">
+</p>
 
-![Ollama model](Screenshoots/ollama-model.png)
+<p align="center">
+  <img src="Screenshoots/s3-bucket.png" alt="Amazon S3 Terraform state bucket" width="800">
+</p>
 
-### GitHub Actions Runner
+<p align="center">
+  <img src="Screenshoots/slack-message.png" alt="Slack infrastructure alert" width="800">
+</p>
 
-![GitHub Actions runner](Screenshoots/github-actions-runner.png)
-
-### S3 State Bucket
-
-![S3 bucket](Screenshoots/s3-bucket.png)
-
-### Slack Alert
-
-![Slack message](Screenshoots/slack-message.png)
-
-### Project Structure
-
-![Project structure](Screenshoots/file-stracture.png)
-
----
-
-## Testing the Complete Workflow
-
-1. Open a pull request containing an infrastructure change.
-2. Verify Terraform init, format, validation, and plan steps succeed or report issues.
-3. Review TFLint and Checkov output.
-4. Check the AI review comment on the pull request.
-5. Verify the Slack notification.
-6. Merge only after review.
-7. Run `Terraform Production Apply`.
-8. Approve the deployment in the production environment.
-9. Verify the resources in AWS.
-10. Manually modify a resource or tag to test drift detection.
-11. Run `Terraform Drift Detection` and confirm that an alert is sent.
+<p align="center">
+  <img src="Screenshoots/file-stracture.png" alt="Project file structure" width="800">
+</p>
 
 ---
 
 ## Learning Outcomes
 
-This project demonstrates:
+After implementing this project, you gain practical experience with:
 
-- Terraform infrastructure-as-code practices
-- AWS network fundamentals
-- Remote state management
-- GitHub Actions automation
+- Terraform infrastructure-as-code
+- AWS networking fundamentals
+- Remote Terraform state management
+- GitHub Actions CI/CD
 - Self-hosted runner administration
 - Local LLM deployment with Ollama
 - AI-assisted operational reporting
-- DevSecOps security checks
-- FinOps cost-awareness
+- DevSecOps security automation
+- FinOps cost awareness
 - Production approval workflows
 - Infrastructure drift detection
-- Safe infrastructure destruction
+- Safe cleanup and infrastructure destruction
 
 ---
 
-## Detailed Guide
+## Author
 
-For complete EC2 setup commands, Terraform files, Python scripts, GitHub workflows, production configuration, testing steps, troubleshooting, and AWS cleanup instructions, see:
+**Kunal Jadhav**
 
-- [`Terraform with AI Project.txt`](Terraform%20with%20AI%20Project.txt)
-- [`Architecture diagram`](architecture.png)
+- Portfolio: [kunalcloud.shop](https://kunalcloud.shop/)
+- GitHub: [@devkunaljadhav](https://github.com/devkunaljadhav)
+- LinkedIn: [Kunal Jadhav](https://www.linkedin.com/in/devkunaljadhav)
+- Email: [kunaljadhav1625@gmail.com](mailto:kunaljadhav1625@gmail.com)
 
 ---
 
 ## License
 
-This project is available under the [MIT License](LICENSE).
+This project is licensed under the **MIT License**.
 
----
-
-<p align="center">
-  Built for practical learning in Terraform, AWS, DevSecOps, FinOps, GitHub Actions, and AIOps.
-</p>
+See [LICENSE](LICENSE) for the complete license text.
